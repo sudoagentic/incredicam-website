@@ -198,3 +198,6 @@ body:not(.live) .act h2{font-size:clamp(34px,6vw,74px)}
 
 @media(min-aspect-ratio:1051/1000){.live #intro p{font-size:min(2.1vw,2.8svh,32px)}.live #depth h2{font-size:min(5.25vw,8.6svh)}}
 @media(max-aspect-ratio:21/20){#intro p{font-size:min(4.6vw,2.91svh,28px);max-width:19em}.live #depth p{max-width:26em}}
+
+/* Legal links: accessible without changing the cinematic showcase. */
+.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:flex-end}.footer-links a,.legal-inline{text-decoration:underline;text-underline-offset:4px}.legal-inline{color:var(--yellow)}@media(max-width:640px){footer.wrap{align-items:flex-start;flex-direction:column;gap:18px}.footer-links{justify-content:flex-start;gap:12px 20px}.footer-links a{display:inline-flex;align-items:center;min-height:44px}}

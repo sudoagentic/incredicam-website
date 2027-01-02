@@ -1,0 +1,3 @@
+# Emulsion / IncrediCam launch plate
+
+Original commissioned digital artwork, generated for the IncrediCam site, January 2027. It is an illustration of photographic emulsion and is not an example photograph captured in the app. A text-free master is used as a wide plate; a rotated, art-directed crop is delivered for portrait screens. The app icon and splash wordmark are the original brand files. No third-party fonts, stock photos, analytics, or network dependencies are used to render this landing page. The previous night image and its credit record remain available for rollback but are not displayed or downloaded by this page.

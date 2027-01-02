@@ -30,12 +30,13 @@
   color: var(--paper);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; }
+html, body { margin: 0; width: 100%; min-height: 100%; background: #301f1a; overscroll-behavior: none; }
 .plate {
   position: relative; isolation: isolate;
   display: grid;
   min-height: 100vh;
   min-height: 100svh;
+  min-height: 100dvh;
   grid-template-rows: minmax(0, 1fr) auto;
 }
 .plate__art {

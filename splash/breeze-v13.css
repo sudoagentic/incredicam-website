@@ -1,0 +1,87 @@
+:root {
+  color-scheme: dark;
+  --paper: #f6f1e7;
+  --black: #301f1a;
+  --gutter: clamp(22px, 4.2vw, 72px);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  background: var(--black);
+  color: var(--paper);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; min-height: 100%; background: #301f1a; }
+body { min-height: 100vh; min-height: 100svh; min-height: 100dvh; }
+.plate {
+  position: relative; isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.plate__art {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden;
+}
+.plate__art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.plate::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(0deg, rgb(48 31 26 / 88%), rgb(48 31 26 / 44%) 36px, transparent clamp(72px, 13svh, 150px));
+}
+.mast {
+  display: grid; place-items: center;
+  padding: max(36px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 16px max(20px,env(safe-area-inset-left));
+  min-height: 9rem;
+}
+.mast__signature { width: min(100%,clamp(15rem,75vw,30.5rem)); text-align: center; }
+.lockup {
+  margin: 0;
+  display: grid; grid-template-columns: 17.5% 1fr; column-gap: 4.4%; align-items: center;
+  line-height: 1;
+}
+.lockup img { display: block; width: 100%; height: auto; }
+.lockup__icon { border-radius: 22%; }
+.notice {
+  margin: clamp(22px, 3.4vh, 36px) 0 0;
+  color: #e7ded2;
+  font-size: clamp(15px, 1.7vw, 20px); line-height: 1.4; font-weight: 400; letter-spacing: -.016em;
+}
+footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 0 max(var(--gutter),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));
+  font-size: 13px; line-height: 1.2; color: #eee7df;
+}
+footer nav { display: flex; align-items: center; }
+footer a { color: inherit; text-decoration: none; min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
+.social { margin-inline-start: -11px; }
+.social svg { width: 20px; height: 20px; }
+.legal { gap: clamp(6px,1vw,18px); }
+.legal a:last-child { margin-inline-end: -3px; }
+footer a:hover { color: #fff; }
+.legal a:hover { text-decoration: underline; text-underline-offset: .25em; }
+footer a:focus-visible { outline: 2px solid #ffc455; outline-offset: -2px; border-radius: 3px; }
+@media (min-width: 800px) {
+  .mast { padding-block-start: 44px; }
+  footer { padding-block-end: max(20px,env(safe-area-inset-bottom)); }
+}
+@media (max-height: 425px) and (orientation: landscape) {
+  .mast { padding-block: 20px 4px; }
+  .mast__signature { width: min(63vw,320px); }
+  .notice { margin-block-start: 12px; }
+}
+@media (forced-colors: active) {
+  .plate__art, .plate::after { display: none; }
+  .lockup { width: fit-content; display: flex; align-items: center; gap: .45em; padding: .35em; background: #100c0a; forced-color-adjust: none; margin-inline: auto; border-radius: .25em; }
+  .lockup__icon { max-width: 1.4em; } .lockup__name { max-width: 6.75em; }
+}
+
+
+/* A static image is always available beneath the shader (including WebGL or
+   scripting failures); when the first GPU frame is ready it covers the still. */
+#photonic {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2;
+  display: block; pointer-events: none;
+}
+#photonic[hidden] { display: none; }
+.notice { text-shadow: 0 1px 9px rgb(0 0 0 / 26%); }
+@media (forced-colors: active) { #photonic { display: none; } }

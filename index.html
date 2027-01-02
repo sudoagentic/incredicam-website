@@ -29,6 +29,80 @@
     }
     @media (forced-colors: active) { .lockup img { filter: none; } }
   </style>
+
+  <style>
+    /* Safari browser-edge layout. All modes keep the production wave.
+       locked = offset scroll pocket; clear = same, transparent root;
+       fixed = fixed art with no scroll; blend = matching top falloff only. */
+    @media (max-width: 799px) and (pointer: coarse) and (orientation: portrait) {
+      html.toplab-locked {
+        --top-preroll: max(64px, env(safe-area-inset-top, 0px));
+        --bottom-postroll: 0px;
+        overflow-y:hidden;
+        overscroll-behavior:none;
+      }
+      html.toplab-locked.toplab-both { --bottom-postroll: max(96px, env(safe-area-inset-bottom, 0px)); }
+      html.toplab-locked body { overflow:visible; }
+      html.toplab-locked .plate {
+        min-height:calc(100vh + var(--top-preroll) + var(--bottom-postroll));
+        min-height:calc(100svh + var(--top-preroll) + var(--bottom-postroll));
+        min-height:calc(100dvh + var(--top-preroll) + var(--bottom-postroll));
+        padding-top:var(--top-preroll);
+        padding-bottom:var(--bottom-postroll);
+      }
+      html.toplab-clear,
+      html.toplab-clear body,
+      html.toplab-fixed,
+      html.toplab-fixed body { background-color:transparent; }
+      html.toplab-clear .plate,
+      html.toplab-fixed .plate { background:#301f1a; }
+      html.toplab-fixed .plate__art,
+      html.toplab-fixed #photonic { position:fixed; inset:0; width:100%; height:100%; }
+      /* If Safari insists on a solid native bar, the falloff visually joins it
+         with the animated field. No flat painted strip, just a gradual fade. */
+      html.toplab-blend .plate::before {
+        content:""; position:absolute; inset:0 0 auto; height:clamp(62px, 9dvh, 94px);
+        z-index:-1; pointer-events:none;
+        background:linear-gradient(180deg, #301f1a 0%, rgb(48 31 26 / 68%) 26%, rgb(48 31 26 / 22%) 71%, transparent 100%);
+      }
+    }
+  </style>
+  <script>
+    (() => {
+      const mode='both';
+      if(!matchMedia('(max-width: 799px) and (pointer: coarse) and (orientation: portrait)').matches)return;
+      const root=document.documentElement;
+      const locked=['locked','clear','both','bothclear'].includes(mode);
+      if(!['locked','clear','both','bothclear','fixed','blend','baseline'].includes(mode))return;
+      if(locked)root.classList.add('toplab-locked');
+      if(mode==='both'||mode==='bothclear')root.classList.add('toplab-both');
+      if(mode==='clear'||mode==='bothclear'||mode==='fixed'){
+        root.classList.add(mode==='fixed'?'toplab-fixed':'toplab-clear');
+        const tint=document.querySelector('meta[name="theme-color"]');if(tint)tint.remove();
+      }
+      if(mode==='blend')root.classList.add('toplab-blend');
+      if(!locked)return;
+      // This pre-roll maintains native Safari edge artwork. No physical touch scrolling is
+      // the design goal; the preset programmatic position leaves content above
+      // the native pockets both above and below the viewport without exposing an extra blank section.
+      try { history.scrollRestoration='manual'; }catch(e){}
+      let scheduled=false;
+      const pin=()=>{
+        const stage=document.querySelector('.plate');
+        if(!stage)return;
+        const offset=parseFloat(getComputedStyle(stage).paddingTop)||0;
+        if(Math.abs(scrollY-offset)>1)window.scrollTo(0,offset);
+      };
+      const schedule=()=>{
+        if(scheduled)return;scheduled=true;
+        requestAnimationFrame(()=>{scheduled=false;pin()});
+      };
+      addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(()=>requestAnimationFrame(pin));});
+      addEventListener('load',pin);
+      addEventListener('resize',schedule,{passive:true});
+      addEventListener('scroll',schedule,{passive:true});
+    })();
+  </script>
 </head>
 <body>
   <div class="plate">

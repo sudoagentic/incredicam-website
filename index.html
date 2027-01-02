@@ -27,16 +27,6 @@
       footer a { text-shadow: 0 1px 5px rgb(20 10 6 / 50%); }
       footer .social svg { filter: drop-shadow(0 1px 2px rgb(20 10 6 / 40%)); }
     }
-    @media (max-width: 799px) and (pointer: coarse) and (orientation: portrait) {
-      /* A short, stable scroll reserve lets mobile browser controls retract.
-         The canvas and art remain absolute to the entire longer page. */
-      .plate {
-        min-height: calc(100vh + 112px);
-        min-height: calc(100svh + 112px);
-        min-height: calc(100dvh + 112px);
-        min-height: calc(100lvh + 112px);
-      }
-    }
     @media (forced-colors: active) { .lockup img { filter: none; } }
   </style>
 </head>

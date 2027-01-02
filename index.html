@@ -9,10 +9,10 @@
   <meta property="og:title" content="IncrediCam · Coming soon">
   <meta property="og:description" content="A film camera and digital darkroom for iPhone.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://incredicam.app/splash/ribbon-card.jpg">
+  <meta property="og:image" content="https://incredicam.app/splash/photonic-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="IncrediCam. Coming soon. A sweeping red optical ribbon with a cool blue rim.">
+  <meta property="og:image:alt" content="IncrediCam. Coming soon. A moving optical ribbon of copper red and emerald blue light.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://incredicam.app/">
   <title>IncrediCam · Coming soon</title>
@@ -22,9 +22,10 @@
 <body>
   <div class="plate">
     <picture class="plate__art" aria-hidden="true">
-      <source media="(max-aspect-ratio: 4/5)" srcset="/splash/ribbon-tall.webp" width="1440" height="2560">
-      <img src="/splash/ribbon-wide.webp" alt="" width="2400" height="1600" fetchpriority="high">
+      <source media="(max-aspect-ratio: 4/5)" srcset="/splash/photonic-tall.webp" width="960" height="1920">
+      <img src="/splash/photonic-wide.webp" alt="" width="2016" height="1260" fetchpriority="high">
     </picture>
+    <canvas id="photonic" aria-hidden="true" hidden></canvas>
     <main class="mast">
       <div class="mast__signature">
         <h1 class="lockup">
@@ -49,5 +50,6 @@
       </nav>
     </footer>
   </div>
+  <script src="/splash/photonic.js" defer></script>
 </body>
 </html>

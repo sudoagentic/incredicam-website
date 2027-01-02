@@ -1,0 +1,5 @@
+# Photonic — an optical wave built for IncrediCam
+
+An original real-time WebGL shader, not a static image transform, video, vendor snippet or stock asset. Inspired by the motion and optical restraint of the supplied Ribbon reference. Parametric wave harmonics independently change the ribbon's projected curvature and width; a second folded, analytic depth field supplies normals, directional light and soft caustics. Spectral bands transition through crimson, amber, teal, emerald and blue, and subpixel density and grain travel through deforming material coordinates. The actual IncrediCam icon and wordmark remain fixed, with “Coming soon…” as the only hero copy.
+
+The renderer caps its framebuffer at 1.75 megapixels, its target mobile rate at 30 frames/sec, and desktop rate at 45; the scene pauses when the tab is hidden. Reduced-motion settings freeze the field. Static local WebP artwork rendered from the same shader provides a fallback for disabled scripts or unsupported/lost WebGL. No dependencies, analytics, remote assets, or account are needed for the landing page. Third-party reference pixels and code are absent.

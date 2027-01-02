@@ -3,138 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IncrediCam: a film camera for iPhone</title>
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#301f1a">
-  <meta name="description" content="IncrediCam is a film camera and digital darkroom for iPhone. Coming soon.">
-  <meta property="og:title" content="IncrediCam · Coming soon">
-  <meta property="og:description" content="A film camera and digital darkroom for iPhone.">
+  <meta name="description" content="IncrediCam is a film camera and darkroom for iPhone, with 31 film simulations. Coming soon.">
+  <meta property="og:title" content="IncrediCam">
+  <meta property="og:description" content="A film camera for iPhone. Coming soon.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://incredicam.app/splash/breeze-v13-card.jpg">
+  <meta property="og:url" content="https://incredicam.app/">
+  <meta property="og:image" content="https://incredicam.app/site/card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="IncrediCam. Coming soon. A subtle wave of fine-grained warm light across the IncrediCam brand palette.">
+  <meta property="og:image:alt" content="The IncrediCam name on dunes of dark, orange and yellow sand.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:url" content="https://incredicam.app/">
-  <title>IncrediCam · Coming soon</title>
-  <link rel="icon" href="/splash/icon.png">
-  <link rel="stylesheet" href="/splash/breeze-v13.css">
-  <style>
-    .lockup img { filter: drop-shadow(0 1px 2.5px rgb(20 10 6 / 24%)); }
-    @media (max-width: 799px) and (pointer: coarse) {
-      /* Paint no mock browser-bar strips: the animation itself reaches
-         both page edges, while the actual browser chrome uses theme-color. */
-      .plate::after { display: none; }
-      footer a { text-shadow: 0 1px 5px rgb(20 10 6 / 50%); }
-      footer .social svg { filter: drop-shadow(0 1px 2px rgb(20 10 6 / 40%)); }
-    }
-    @media (forced-colors: active) { .lockup img { filter: none; } }
-  </style>
-
-  <style>
-    /* Safari browser-edge layout. All modes keep the production wave.
-       locked = offset scroll pocket; clear = same, transparent root;
-       fixed = fixed art with no scroll; blend = matching top falloff only. */
-    @media (max-width: 799px) and (pointer: coarse) and (orientation: portrait) {
-      html.toplab-locked {
-        --top-preroll: max(64px, env(safe-area-inset-top, 0px));
-        --bottom-postroll: 0px;
-        overflow-y:hidden;
-        overscroll-behavior:none;
-      }
-      html.toplab-locked.toplab-both { --bottom-postroll: max(96px, env(safe-area-inset-bottom, 0px)); }
-      html.toplab-locked body { overflow:visible; }
-      html.toplab-locked .plate {
-        min-height:calc(100vh + var(--top-preroll) + var(--bottom-postroll));
-        min-height:calc(100svh + var(--top-preroll) + var(--bottom-postroll));
-        min-height:calc(100dvh + var(--top-preroll) + var(--bottom-postroll));
-        padding-top:var(--top-preroll);
-        padding-bottom:var(--bottom-postroll);
-      }
-      html.toplab-clear,
-      html.toplab-clear body,
-      html.toplab-fixed,
-      html.toplab-fixed body { background-color:transparent; }
-      html.toplab-clear .plate,
-      html.toplab-fixed .plate { background:#301f1a; }
-      html.toplab-fixed .plate__art,
-      html.toplab-fixed #photonic { position:fixed; inset:0; width:100%; height:100%; }
-      /* If Safari insists on a solid native bar, the falloff visually joins it
-         with the animated field. No flat painted strip, just a gradual fade. */
-      html.toplab-blend .plate::before {
-        content:""; position:absolute; inset:0 0 auto; height:clamp(62px, 9dvh, 94px);
-        z-index:-1; pointer-events:none;
-        background:linear-gradient(180deg, #301f1a 0%, rgb(48 31 26 / 68%) 26%, rgb(48 31 26 / 22%) 71%, transparent 100%);
-      }
-    }
-  </style>
-  <script>
-    (() => {
-      const mode='both';
-      if(!matchMedia('(max-width: 799px) and (pointer: coarse) and (orientation: portrait)').matches)return;
-      const root=document.documentElement;
-      const locked=['locked','clear','both','bothclear'].includes(mode);
-      if(!['locked','clear','both','bothclear','fixed','blend','baseline'].includes(mode))return;
-      if(locked)root.classList.add('toplab-locked');
-      if(mode==='both'||mode==='bothclear')root.classList.add('toplab-both');
-      if(mode==='clear'||mode==='bothclear'||mode==='fixed'){
-        root.classList.add(mode==='fixed'?'toplab-fixed':'toplab-clear');
-        const tint=document.querySelector('meta[name="theme-color"]');if(tint)tint.remove();
-      }
-      if(mode==='blend')root.classList.add('toplab-blend');
-      if(!locked)return;
-      // This pre-roll maintains native Safari edge artwork. No physical touch scrolling is
-      // the design goal; the preset programmatic position leaves content above
-      // the native pockets both above and below the viewport without exposing an extra blank section.
-      try { history.scrollRestoration='manual'; }catch(e){}
-      let scheduled=false;
-      const pin=()=>{
-        const stage=document.querySelector('.plate');
-        if(!stage)return;
-        const offset=parseFloat(getComputedStyle(stage).paddingTop)||0;
-        if(Math.abs(scrollY-offset)>1)window.scrollTo(0,offset);
-      };
-      const schedule=()=>{
-        if(scheduled)return;scheduled=true;
-        requestAnimationFrame(()=>{scheduled=false;pin()});
-      };
-      addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(()=>requestAnimationFrame(pin));});
-      addEventListener('load',pin);
-      addEventListener('resize',schedule,{passive:true});
-      addEventListener('scroll',schedule,{passive:true});
-    })();
-  </script>
+  <link rel="icon" href="splash/icon.png">
+  <link rel="preload" href="site/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-  <div class="plate">
-    <picture class="plate__art" aria-hidden="true">
-      <source media="(max-aspect-ratio: 4/5)" srcset="/splash/breeze-v13-tall.webp" width="960" height="1920">
-      <img src="/splash/breeze-v13-wide.webp" alt="" width="2016" height="1260" fetchpriority="high">
-    </picture>
-    <canvas id="photonic" aria-hidden="true" hidden></canvas>
-    <main class="mast">
-      <div class="mast__signature">
-        <h1 class="lockup">
-          <img class="lockup__icon" src="/splash/icon.png" width="384" height="384" alt="">
-          <img class="lockup__name" src="/splash/wordmark.png" width="666" height="104" alt="IncrediCam">
-        </h1>
-        <p class="notice">Coming soon…</p>
+  <canvas id="sand" aria-hidden="true"></canvas>
+
+  <header class="open" data-sand>
+    <div class="name">
+      <img class="icon" src="splash/icon.png" width="384" height="384" alt="">
+      <h1><img src="site/wordmark.svg" width="666" height="104" alt="IncrediCam"></h1>
+    </div>
+    <div class="line">
+      <p>A film camera for iPhone.</p>
+      <p>Coming soon</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="scene" aria-labelledby="scene-title">
+      <div class="prints">
+        <figure><img src="site/img/lake-p400.webp" width="714" height="1072" alt="A mountain lake in autumn in warm, rich color"><figcaption><img src="site/film/2.webp" width="360" height="360" alt=""><span>Portrait P 400</span></figcaption></figure>
+        <figure><img src="site/img/lake-g200.webp" width="714" height="1072" alt="The same lake with a golden sky and softer contrast"><figcaption><img src="site/film/4.webp" width="360" height="360" alt=""><span>Golden Hour G 200</span></figcaption></figure>
+        <figure><img src="site/img/lake-tm400.webp" width="714" height="1072" alt="The same lake in crisp black and white"><figcaption><img src="site/film/6.webp" width="360" height="360" alt=""><span>Tone Matrix TM 400</span></figcaption></figure>
       </div>
-    </main>
-    <footer>
-      <nav class="social" aria-label="Contact">
-        <a href="https://www.instagram.com/incredicam.app/" aria-label="IncrediCam on Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="mailto:support@incredicam.app" aria-label="Email IncrediCam support">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="1.7"/><path d="m3.7 6.7 8.3 6.4 8.3-6.4"/></svg>
-        </a>
-      </nav>
-      <nav class="legal" aria-label="Legal">
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-      </nav>
-    </footer>
-  </div>
-  <script src="/splash/breeze-v13.js" defer></script>
+      <div class="caption">
+        <h2 id="scene-title">One photo, three films</h2>
+        <p>Nothing changed here but the film. IncrediCam developed the same picture three times.</p>
+      </div>
+    </section>
+
+    <section class="films" aria-labelledby="films-title">
+      <div class="top">
+        <h2 id="films-title">31 films to load</h2>
+        <p class="pick" aria-live="polite"><b id="film-name">Portrait P 800</b> <span id="film-words">More contrast, for evenings</span></p>
+      </div>
+      <div class="wall" id="wall">
+        <div class="big"><img id="film-big" src="site/film/3-large.webp" width="840" height="840" alt="" loading="lazy"></div>
+        <button type="button" data-film="3" data-words="More contrast, for evenings" aria-pressed="true"><img src="site/film/3.webp" width="360" height="360" alt="Portrait P 800" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="1" data-words="Soft and gentle on skin" aria-pressed="false"><img src="site/film/1.webp" width="360" height="360" alt="Portrait P 160" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="2" data-words="Warm and rich, for people and daylight" aria-pressed="false"><img src="site/film/2.webp" width="360" height="360" alt="Portrait P 400" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="4" data-words="Golden and sunny" aria-pressed="false"><img src="site/film/4.webp" width="360" height="360" alt="Golden Hour G 200" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="31" data-words="Fine grain, vivid reds and blues" aria-pressed="false"><img src="site/film/31.webp" width="360" height="360" alt="Eclipse E 100" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="26" data-words="Lively reds and cool green shadows" aria-pressed="false"><img src="site/film/26.webp" width="360" height="360" alt="Supergreen S 400" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="27" data-words="Soft skin tones and gentle highlights" aria-pressed="false"><img src="site/film/27.webp" width="360" height="360" alt="Pro Grove PG 400" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="41" data-words="Open shadows in available light" aria-pressed="false"><img src="site/film/41.webp" width="360" height="360" alt="Nightfall N 1600" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="21" data-words="Deep shadows and red halos" aria-pressed="false"><img src="site/film/21.webp" width="360" height="360" alt="Phoenix Rise PH 200" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="28" data-words="Rich slides with deep shadows" aria-pressed="false"><img src="site/film/28.webp" width="360" height="360" alt="Velvet V 50" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="29" data-words="Fine daylight slides with clean whites" aria-pressed="false"><img src="site/film/29.webp" width="360" height="360" alt="Prism PR 100" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="33" data-words="Daylight slides with clear, cool whites" aria-pressed="false"><img src="site/film/33.webp" width="360" height="360" alt="Epic Slide ES 100" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="37" data-words="Daylight slides with dense shadows and clear reds" aria-pressed="false"><img src="site/film/37.webp" width="360" height="360" alt="Keepsake K 64" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="23" data-words="Movie film for the night, lamps glow red" aria-pressed="false"><img src="site/film/23.webp" width="360" height="360" alt="Cinema Still C 800T" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="24" data-words="Movie film for every light, warm skin" aria-pressed="false"><img src="site/film/24.webp" width="360" height="360" alt="Cinema Still C 400D" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="25" data-words="Movie film for the sun, clean and fine" aria-pressed="false"><img src="site/film/25.webp" width="360" height="360" alt="Cinema Still C 50D" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="38" data-words="Fine daylight grain and clear highlights" aria-pressed="false"><img src="site/film/38.webp" width="360" height="360" alt="Vista Motion V 50D" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="39" data-words="Daylight negative with a long highlight scale" aria-pressed="false"><img src="site/film/39.webp" width="360" height="360" alt="Vista Motion V 250D" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="40" data-words="Balanced for tungsten, cool in daylight" aria-pressed="false"><img src="site/film/40.webp" width="360" height="360" alt="Vista Motion V 500T" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="36" data-words="Green leaves turn violet" aria-pressed="false"><img src="site/film/36.webp" width="360" height="360" alt="Lilac Shift LS 200" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="43" data-words="Daylight instant color" aria-pressed="false"><img src="site/film/43.webp" width="360" height="360" alt="Sunprint SX 160" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="44" data-words="Instant color, cool shadows and soft whites" aria-pressed="false"><img src="site/film/44.webp" width="360" height="360" alt="Flashprint FP 640" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="5" data-words="Black and white, finest grain" aria-pressed="false"><img src="site/film/5.webp" width="360" height="360" alt="Tone Matrix TM 100" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="6" data-words="Black and white, crisp" aria-pressed="false"><img src="site/film/6.webp" width="360" height="360" alt="Tone Matrix TM 400" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="7" data-words="Black and white, bold grain" aria-pressed="false"><img src="site/film/7.webp" width="360" height="360" alt="Tone Matrix TM 3200" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="17" data-words="Black and white, soft and forgiving" aria-pressed="false"><img src="site/film/17.webp" width="360" height="360" alt="High Press HP 400" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="30" data-words="Fine silver grain and smooth skies" aria-pressed="false"><img src="site/film/30.webp" width="360" height="360" alt="Arc Silver AC 100" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="32" data-words="Deep blacks and crisp, visible grain" aria-pressed="false"><img src="site/film/32.webp" width="360" height="360" alt="Triad TX 400" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="34" data-words="Fine grain and a long gray scale" aria-pressed="false"><img src="site/film/34.webp" width="360" height="360" alt="Fine Point FP 125" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="35" data-words="Coarse grain and soft highlights in low light" aria-pressed="false"><img src="site/film/35.webp" width="360" height="360" alt="Deep Light D 3200" loading="lazy" decoding="async"></button>
+        <button type="button" data-film="42" data-words="Fine silver grain, deep blacks and strong contrast" aria-pressed="false"><img src="site/film/42.webp" width="360" height="360" alt="Press Plate P 80" loading="lazy" decoding="async"></button>
+      </div>
+    </section>
+
+    <section class="camera" aria-labelledby="camera-title">
+      <div class="words">
+        <h2 id="camera-title">Load it before. Change it after.</h2>
+        <dl>
+          <div><dt>In the viewfinder</dt><dd>Choose a film and see what it does to the light before you press the shutter.</dd></div>
+          <div><dt>In the darkroom</dt><dd>Your RAW file stays as you shot it. Swap the film, push or pull it, turn the grain up or down.</dd></div>
+          <div><dt>On your iPhone</dt><dd>Every photo is developed on the phone itself. There is no account, and your photos stay there until you share them.</dd></div>
+        </dl>
+      </div>
+      <div class="phones">
+        <img src="site/img/phone-camera.webp" width="657" height="1347" alt="The camera: a mountain lake in the viewfinder, with the light meter, the 24 mm lens and the orange shutter below" loading="lazy">
+        <img src="site/img/phone-editor.webp" width="657" height="1347" alt="The darkroom: a street at dusk, with a row of films to choose from" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <footer data-sand>
+    <p class="soon">Coming soon to&nbsp;iPhone</p>
+    <div class="foot">
+      <nav aria-label="Contact"><a href="https://www.instagram.com/incredicam.app/">Instagram</a><a href="mailto:support@incredicam.app">support@incredicam.app</a></nav>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+      <p class="credits">Photos by <a href="https://unsplash.com/photos/autumn-mountain-landscape-reflected-in-a-calm-lake-awyzgyva0Kw">Ahmet Yüksek</a> and <a href="https://unsplash.com/photos/a-view-of-a-city-street-at-dusk-9pT4lZC8tlo">Leo_Visions</a> on Unsplash, developed with IncrediCam’s films. They were not taken with the app. App screens are from a version in development.</p>
+    </div>
+  </footer>
+
+  <script src="site/sand.js" defer></script>
+  <script src="site/films.js" defer></script>
 </body>
 </html>
